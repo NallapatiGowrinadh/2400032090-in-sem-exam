@@ -1,0 +1,51 @@
+# Initialize a Git repository
+git init
+
+# Create base files
+echo "console.log('Student Portal');" > app.js
+echo "body { font-family: Arial; }" > style.css
+
+# Add files to staging
+git add .
+
+# Commit changes with a message
+git commit -m "Initial commit with base files"
+
+# Create a branch feature-login
+git checkout -b feature-login
+
+# Make a small change in app.js and commit
+echo "console.log('Login feature');" >> app.js
+git add app.js
+git commit -m "Add login feature console log in app.js"
+
+# Switch back to main branch
+git checkout main
+
+# Change style.css and commit
+echo "body { background-color: #f0f0f0; }" >> style.css
+git add style.css
+git commit -m "Update background color in style.css"
+
+# Merge feature-login into main (may cause conflict if both modified same lines)
+git merge feature-login || echo "Handle conflicts manually"
+
+# (Optional) Open conflict files and resolve them manually, then continue
+# Let's assume app.js had a conflict and you resolve it here:
+# (Simulate resolving by removing conflict markers and saving)
+
+# Stage resolved files and commit
+git add .
+git commit -m "Resolve merge conflicts and merge feature-login into main"
+
+# Use git diff to view recent changes
+git diff HEAD^ HEAD
+
+# Undo change: unstage app.js
+git reset HEAD app.js
+
+# Undo change: discard local modifications to app.js
+git checkout -- app.js
+
+# Tag the latest commit as v1.0
+git tag v1.0
